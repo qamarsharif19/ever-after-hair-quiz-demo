@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ever After | Your Child's Hair Profile: Coily</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #faf7f2;
+      color: #2c2c2c;
+      line-height: 1.65;
+    }
+
+    .page {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 28px 80px;
+    }
+
+    .brand {
+      text-align: center;
+      font-size: 26px;
+      font-style: italic;
+      color: #8b7355;
+      margin-bottom: 6px;
+    }
+
+    .profile-title {
+      text-align: center;
+      font-size: 34px;
+      font-weight: 400;
+      margin-bottom: 36px;
+      color: #1a1a1a;
+    }
+
+    .profile-title span {
+      border-bottom: 2px solid #c4a484;
+      padding-bottom: 2px;
+    }
+
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+
+    .dots span:nth-child(1) { background: #e07a5f; }
+    .dots span:nth-child(2) { background: #3d8b7a; }
+    .dots span:nth-child(3) { background: #6b5b95; }
+
+    .section-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: #1a1a1a;
+    }
+
+    .section p {
+      font-size: 16px;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .steps {
+      padding-left: 4px;
+    }
+
+    .steps li {
+      margin-bottom: 10px;
+      font-size: 16px;
+      list-style: none;
+      position: relative;
+      padding-left: 28px;
+    }
+
+    .steps li::before {
+      content: attr(data-num);
+      position: absolute;
+      left: 0;
+      font-weight: 600;
+      color: #8b7355;
+    }
+
+    .texture-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .texture-item {
+      text-align: center;
+    }
+
+    .texture-item .icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 10px;
+      border-radius: 50%;
+      background: #f0e6d8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+    }
+
+    .texture-item.highlight .icon {
+      background: #e8d5c0;
+      box-shadow: 0 0 0 3px #c4a484;
+    }
+
+    .texture-item h4 {
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: #1a1a1a;
+    }
+
+    .texture-item p {
+      font-size: 12px;
+      color: #666;
+      line-height: 1.4;
+    }
+
+    .next-box {
+      background: #f8f1e8;
+      border: 1px solid #e8e0d5;
+      border-radius: 14px;
+      padding: 22px 24px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-top: 10px;
+    }
+
+    .next-box .icon {
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .next-box p {
+      font-size: 15px;
+      color: #333;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 180px;
+      padding: 15px 20px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: #8b7355;
+      color: #fff;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: #7a6448;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #8b7355;
+      border: 1.5px solid #c4a484;
+    }
+
+    .btn-secondary:hover {
+      background: #f8f1e8;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 24px;
+      color: #8b7355;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .texture-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .profile-title {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <a href="index.html" class="back-link">← Back to Quiz</a>
+
+    <div class="brand">Ever After</div>
+    <h1 class="profile-title">Your child's hair profile: <span>Coily</span></h1>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <h2 class="section-title">What this hair tends to need</h2>
+      </div>
+      <p>Coily hair forms small, springy coils that shrink a great deal when dry. That shrinkage can hide length and knots, so loosen the hair first. Natural oils travel slowly down a coil, so it often feels dry.</p>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <h2 class="section-title">Takedown day, step by step</h2>
+      </div>
+      <ol class="steps">
+        <li data-num="1.">Set up good light, a wide-tooth comb and clips.</li>
+        <li data-num="2.">Soften and loosen the hair first. Always loosen with fingers before using any tools or products.</li>
+        <li data-num="3.">Work in small sections, from the ends upward.</li>
+        <li data-num="4.">Cleanse and rest your child's hair and scalp before styling.</li>
+      </ol>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <h2 class="section-title">Hair Texture Comparison</h2>
+      </div>
+      <div class="texture-grid">
+        <div class="texture-item">
+          <div class="icon">〰️</div>
+          <h4>WAVY</h4>
+          <p>Forms loose, S-shaped waves with gentle texture.</p>
+        </div>
+        <div class="texture-item">
+          <div class="icon">🌀</div>
+          <h4>CURLY</h4>
+          <p>Forms defined curls or ringlets with bounce.</p>
+        </div>
+        <div class="texture-item highlight">
+          <div class="icon">💫</div>
+          <h4>COILY</h4>
+          <p>Forms small, springy coils with high shrinkage.</p>
+        </div>
+        <div class="texture-item">
+          <div class="icon">✨</div>
+          <h4>TIGHTLY COILED</h4>
+          <p>Forms very tight, dense coils with maximum shrinkage.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <h2 class="section-title">What happens next:</h2>
+      </div>
+      <div class="next-box">
+        <div class="icon">📅</div>
+        <p>Over the next few weeks I'll send you a few notes on caring for coily hair, including how to make takedown day calmer.</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <a href="#" class="btn btn-primary" onclick="alert('In real version: branded PDF download for Coily profile')">Download Profile PDF</a>
+      <a href="index.html" class="btn btn-secondary">Retake Quiz</a>
+    </div>
+  </div>
+</body>
+</html>
