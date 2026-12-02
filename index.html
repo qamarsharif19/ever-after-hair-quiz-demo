@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ever After | Hair Profile Quiz</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: #faf7f2;
+      color: #2c2c2c;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .brand {
+      font-family: 'Georgia', serif;
+      font-size: 28px;
+      font-style: italic;
+      color: #8b7355;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 400;
+      color: #1a1a1a;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #666;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .quiz-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 36px 32px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+      border: 1px solid #f0e6d8;
+    }
+
+    .progress {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+
+    .progress-dot {
+      flex: 1;
+      height: 4px;
+      background: #e8e0d5;
+      border-radius: 2px;
+      transition: background 0.3s;
+    }
+
+    .progress-dot.active {
+      background: #c4a484;
+    }
+
+    .progress-dot.done {
+      background: #8b7355;
+    }
+
+    .question-block {
+      display: none;
+    }
+
+    .question-block.active {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .question-number {
+      font-size: 13px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: #8b7355;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .question-text {
+      font-size: 22px;
+      margin-bottom: 28px;
+      color: #1a1a1a;
+      font-weight: 400;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option {
+      border: 1.5px solid #e8e0d5;
+      border-radius: 12px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: #fff;
+      font-size: 16px;
+      text-align: left;
+      font-family: inherit;
+      color: #333;
+    }
+
+    .option:hover {
+      border-color: #c4a484;
+      background: #fdfaf6;
+    }
+
+    .option.selected {
+      border-color: #8b7355;
+      background: #f8f1e8;
+      box-shadow: 0 0 0 1px #8b7355;
+    }
+
+    .email-section {
+      display: none;
+    }
+
+    .email-section.active {
+      display: block;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    input[type="email"],
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1.5px solid #e8e0d5;
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+      transition: border 0.2s;
+    }
+
+    input:focus {
+      border-color: #8b7355;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      padding: 16px;
+      background: #8b7355;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .btn:hover {
+      background: #7a6448;
+    }
+
+    .btn:disabled {
+      background: #c4b5a0;
+      cursor: not-allowed;
+    }
+
+    .nav-buttons {
+      display: flex;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #8b7355;
+      border: 1.5px solid #c4a484;
+      flex: 1;
+    }
+
+    .btn-secondary:hover {
+      background: #f8f1e8;
+    }
+
+    .btn-primary {
+      flex: 2;
+    }
+
+    .note {
+      font-size: 13px;
+      color: #888;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .result-preview {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    .result-preview.active {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .result-preview h2 {
+      font-size: 26px;
+      margin-bottom: 8px;
+      color: #1a1a1a;
+    }
+
+    .result-preview p {
+      color: #666;
+      margin-bottom: 24px;
+    }
+
+    .profile-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .profile-link {
+      display: block;
+      padding: 14px;
+      background: #f8f1e8;
+      border: 1px solid #e8e0d5;
+      border-radius: 10px;
+      text-decoration: none;
+      color: #333;
+      font-size: 15px;
+      transition: all 0.2s;
+    }
+
+    .profile-link:hover {
+      background: #f0e6d8;
+      border-color: #c4a484;
+    }
+
+    .profile-link strong {
+      color: #8b7355;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">Ever After</div>
+      <h1>Discover Your Child's Hair Profile</h1>
+      <p class="subtitle">Answer a few quick questions and get a personalized hair care profile instantly.</p>
+    </div>
+
+    <div class="quiz-card">
+      <div class="progress" id="progress">
+        <div class="progress-dot active" data-step="1"></div>
+        <div class="progress-dot" data-step="2"></div>
+        <div class="progress-dot" data-step="3"></div>
+        <div class="progress-dot" data-step="4"></div>
+        <div class="progress-dot" data-step="5"></div>
+      </div>
+
+      <div class="question-block active" data-question="1">
+        <div class="question-number">Question 1 of 4</div>
+        <div class="question-text">When your child's hair is dry, what does the natural pattern look like most of the time?</div>
+        <div class="options">
+          <button class="option" data-value="wavy">Soft S-shaped waves, not very defined</button>
+          <button class="option" data-value="curly">Clear spiral or ringlet curls with bounce</button>
+          <button class="option" data-value="coily">Small springy coils that shrink a lot</button>
+          <button class="option" data-value="tight">Very tight, dense coils or zig-zag pattern</button>
+          <button class="option" data-value="mixed">A mix of two or more patterns</button>
+        </div>
+      </div>
+
+      <div class="question-block" data-question="2">
+        <div class="question-number">Question 2 of 4</div>
+        <div class="question-text">How much does the hair shrink when it dries after washing?</div>
+        <div class="options">
+          <button class="option" data-value="wavy">Very little – length stays almost the same</button>
+          <button class="option" data-value="curly">Moderate shrink – some length is lost</button>
+          <button class="option" data-value="coily">Quite a bit – can look much shorter when dry</button>
+          <button class="option" data-value="tight">A lot – significant shrinkage, almost half the length</button>
+          <button class="option" data-value="mixed">It depends on the section of hair</button>
+        </div>
+      </div>
+
+      <div class="question-block" data-question="3">
+        <div class="question-number">Question 3 of 4</div>
+        <div class="question-text">How does the hair feel most of the time (without product)?</div>
+        <div class="options">
+          <button class="option" data-value="wavy">Soft and relatively smooth</button>
+          <button class="option" data-value="curly">Soft with some dryness at the ends</button>
+          <button class="option" data-value="coily">Often dry or thirsty, especially the ends</button>
+          <button class="option" data-value="tight">Very dry and can feel brittle if not moisturized</button>
+          <button class="option" data-value="mixed">Some parts feel fine, other parts feel dry</button>
+        </div>
+      </div>
+
+      <div class="question-block" data-question="4">
+        <div class="question-number">Question 4 of 4</div>
+        <div class="question-text">On wash day / takedown day, what is usually the biggest challenge?</div>
+        <div class="options">
+          <button class="option" data-value="wavy">Keeping the waves defined and not flat</button>
+          <button class="option" data-value="curly">Preventing frizz and maintaining curl shape</button>
+          <button class="option" data-value="coily">Detangling without breakage and reducing shrink</button>
+          <button class="option" data-value="tight">Working through dense coils and heavy shrinkage</button>
+          <button class="option" data-value="mixed">Different sections need different handling</button>
+        </div>
+      </div>
+
+      <div class="email-section" id="emailSection">
+        <div class="question-number">Almost done</div>
+        <div class="question-text">Where should we send your child's personalized hair profile?</div>
+        
+        <div class="form-group">
+          <label for="parentName">Your name</label>
+          <input type="text" id="parentName" placeholder="e.g. Kristi">
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email address</label>
+          <input type="email" id="email" placeholder="you@email.com">
+        </div>
+
+        <button class="btn" id="submitBtn" onclick="showResult()">See My Child's Hair Profile</button>
+        <p class="note">We'll also send care tips for this hair type. No spam.</p>
+      </div>
+
+      <div class="result-preview" id="resultPreview">
+        <h2 id="resultTitle">Your Child's Hair Profile</h2>
+        <p>Based on your answers, here is the matching profile. In the real version this will open the dedicated profile page instantly.</p>
+        
+        <div class="profile-links" id="profileLinkBox">
+        </div>
+      </div>
+
+      <div class="nav-buttons" id="navButtons">
+        <button class="btn btn-secondary" id="backBtn" onclick="prevQuestion()" style="display:none;">Back</button>
+        <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" disabled>Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentQuestion = 1;
+    const totalQuestions = 4;
+    const answers = {};
+
+    document.querySelectorAll('.option').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const parent = this.closest('.question-block');
+        parent.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+        this.classList.add('selected');
+        answers[currentQuestion] = this.dataset.value;
+        document.getElementById('nextBtn').disabled = false;
+      });
+    });
+
+    function updateProgress() {
+      document.querySelectorAll('.progress-dot').forEach(dot => {
+        const step = parseInt(dot.dataset.step);
+        dot.classList.remove('active', 'done');
+        if (step < currentQuestion) dot.classList.add('done');
+        else if (step === currentQuestion) dot.classList.add('active');
+      });
+    }
+
+    function showQuestion(n) {
+      document.querySelectorAll('.question-block').forEach(q => q.classList.remove('active'));
+      document.querySelector(`.question-block[data-question="${n}"]`).classList.add('active');
+      
+      document.getElementById('emailSection').classList.remove('active');
+      document.getElementById('resultPreview').classList.remove('active');
+      document.getElementById('navButtons').style.display = 'flex';
+
+      document.getElementById('backBtn').style.display = n > 1 ? 'block' : 'none';
+      document.getElementById('nextBtn').disabled = !answers[n];
+      document.getElementById('nextBtn').textContent = n === totalQuestions ? 'Continue to Email' : 'Continue';
+      
+      updateProgress();
+    }
+
+    function nextQuestion() {
+      if (!answers[currentQuestion]) return;
+
+      if (currentQuestion < totalQuestions) {
+        currentQuestion++;
+        showQuestion(currentQuestion);
+      } else {
+        document.querySelectorAll('.question-block').forEach(q => q.classList.remove('active'));
+        document.getElementById('navButtons').style.display = 'none';
+        document.getElementById('emailSection').classList.add('active');
+        
+        document.querySelectorAll('.progress-dot').forEach(dot => {
+          dot.classList.remove('active');
+          dot.classList.add('done');
+        });
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestion > 1) {
+        currentQuestion--;
+        showQuestion(currentQuestion);
+      }
+    }
+
+    function calculateProfile() {
+      const counts = { wavy: 0, curly: 0, coily: 0, tight: 0, mixed: 0 };
+      
+      Object.values(answers).forEach(val => {
+        if (counts[val] !== undefined) counts[val]++;
+      });
+
+      let max = 0;
+      let profile = 'coily';
+      for (const [key, val] of Object.entries(counts)) {
+        if (val > max) {
+          max = val;
+          profile = key;
+        }
+      }
+      return profile;
+    }
+
+    function showResult() {
+      const email = document.getElementById('email').value.trim();
+      const name = document.getElementById('parentName').value.trim();
+
+      if (!email || !email.includes('@')) {
+        alert('Please enter a valid email address.');
+        return;
+      }
+
+      const profile = calculateProfile();
+      
+      const profileMap = {
+        wavy: { name: 'Wavy', file: 'profile-wavy.html' },
+        curly: { name: 'Curly', file: 'profile-curly.html' },
+        coily: { name: 'Coily', file: 'profile-coily.html' },
+        tight: { name: 'Tightly Coiled', file: 'profile-tight.html' },
+        mixed: { name: 'Mixed Texture', file: 'profile-mixed.html' }
+      };
+
+      const selected = profileMap[profile];
+
+      document.getElementById('emailSection').classList.remove('active');
+      document.getElementById('resultPreview').classList.add('active');
+      
+      document.getElementById('resultTitle').textContent = 
+        (name ? name + ', ' : '') + "Your Child's Hair Profile: " + selected.name;
+
+      document.getElementById('profileLinkBox').innerHTML = `
+        <a class="profile-link" href="${selected.file}">
+          <strong>→ View Full Profile Page</strong><br>
+          <span style="font-size:13px;color:#777;">This is the dedicated evergreen page the client wants</span>
+        </a>
+        <a class="profile-link" href="${selected.file}" style="margin-top:6px;">
+          <strong>→ Download Profile PDF</strong><br>
+          <span style="font-size:13px;color:#777;">In real version this will be a branded downloadable PDF</span>
+        </a>
+      `;
+    }
+  </script>
+</body>
+</html>
