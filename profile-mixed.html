@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ever After | Your Child's Hair Profile: Mixed Texture</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Georgia', 'Times New Roman', serif; background: #f7f8f5; color: #2c2c2c; line-height: 1.65; }
+    .page { max-width: 720px; margin: 0 auto; padding: 48px 28px 80px; }
+    .brand { text-align: center; font-size: 26px; font-style: italic; color: #6a7a5c; margin-bottom: 6px; }
+    .profile-title { text-align: center; font-size: 32px; font-weight: 400; margin-bottom: 36px; color: #1a1a1a; }
+    .profile-title span { border-bottom: 2px solid #a3b58a; padding-bottom: 2px; }
+    .section { margin-bottom: 36px; }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .dots { display: flex; gap: 5px; }
+    .dots span { width: 9px; height: 9px; border-radius: 50%; }
+    .dots span:nth-child(1) { background: #7a9e5a; }
+    .dots span:nth-child(2) { background: #5a8a9e; }
+    .dots span:nth-child(3) { background: #c17f4e; }
+    .section-title { font-size: 20px; font-weight: 600; color: #1a1a1a; }
+    .section p { font-size: 16px; color: #333; margin-bottom: 10px; }
+    .steps { padding-left: 4px; }
+    .steps li { margin-bottom: 10px; font-size: 16px; list-style: none; position: relative; padding-left: 28px; }
+    .steps li::before { content: attr(data-num); position: absolute; left: 0; font-weight: 600; color: #6a7a5c; }
+    .texture-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+    .texture-item { text-align: center; }
+    .texture-item .icon { width: 70px; height: 70px; margin: 0 auto 10px; border-radius: 50%; background: #e8ede0; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+    .texture-item.highlight .icon { background: #d8e2cc; box-shadow: 0 0 0 3px #a3b58a; }
+    .texture-item h4 { font-size: 14px; margin-bottom: 4px; color: #1a1a1a; }
+    .texture-item p { font-size: 12px; color: #666; line-height: 1.4; }
+    .next-box { background: #f0f4ea; border: 1px solid #d8e2cc; border-radius: 14px; padding: 22px 24px; display: flex; gap: 16px; align-items: flex-start; margin-top: 10px; }
+    .next-box .icon { font-size: 28px; flex-shrink: 0; }
+    .next-box p { font-size: 15px; color: #333; }
+    .actions { display: flex; gap: 12px; margin-top: 40px; flex-wrap: wrap; }
+    .btn { flex: 1; min-width: 180px; padding: 15px 20px; border-radius: 10px; font-size: 15px; font-family: inherit; text-align: center; text-decoration: none; cursor: pointer; transition: all 0.2s; }
+    .btn-primary { background: #6a7a5c; color: #fff; border: none; }
+    .btn-primary:hover { background: #58664c; }
+    .btn-secondary { background: transparent; color: #6a7a5c; border: 1.5px solid #a3b58a; }
+    .btn-secondary:hover { background: #f0f4ea; }
+    .back-link { display: inline-block; margin-bottom: 24px; color: #6a7a5c; text-decoration: none; font-size: 14px; }
+    .back-link:hover { text-decoration: underline; }
+    @media (max-width: 600px) { .texture-grid { grid-template-columns: repeat(2, 1fr); } .profile-title { font-size: 24px; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <a href="index.html" class="back-link">← Back to Quiz</a>
+    <div class="brand">Ever After</div>
+    <h1 class="profile-title">Your child's hair profile: <span>Mixed Texture</span></h1>
+    <div class="section">
+      <div class="section-header"><div class="dots"><span></span><span></span><span></span></div><h2 class="section-title">What this hair tends to need</h2></div>
+      <p>Mixed texture hair has more than one pattern on the same head (for example, wavy on top and coily underneath, or different patterns in different sections). It needs a flexible approach — different sections may need different products or techniques.</p>
+    </div>
+    <div class="section">
+      <div class="section-header"><div class="dots"><span></span><span></span><span></span></div><h2 class="section-title">Takedown day, step by step</h2></div>
+      <ol class="steps">
+        <li data-num="1.">Observe which sections behave differently before you start.</li>
+        <li data-num="2.">Detangle and moisturize section by section, adjusting product amount as needed.</li>
+        <li data-num="3.">Use lighter products on looser areas and richer ones on tighter coils.</li>
+        <li data-num="4.">Style in a way that works with both patterns rather than forcing one look.</li>
+      </ol>
+    </div>
+    <div class="section">
+      <div class="section-header"><div class="dots"><span></span><span></span><span></span></div><h2 class="section-title">Hair Texture Comparison</h2></div>
+      <div class="texture-grid">
+        <div class="texture-item"><div class="icon">〰️</div><h4>WAVY</h4><p>Forms loose, S-shaped waves with gentle texture.</p></div>
+        <div class="texture-item"><div class="icon">🌀</div><h4>CURLY</h4><p>Forms defined curls or ringlets with bounce.</p></div>
+        <div class="texture-item"><div class="icon">💫</div><h4>COILY</h4><p>Forms small, springy coils with high shrinkage.</p></div>
+        <div class="texture-item"><div class="icon">✨</div><h4>TIGHTLY COILED</h4><p>Forms very tight, dense coils with maximum shrinkage.</p></div>
+      </div>
+      <p style="margin-top:16px; font-size:14px; color:#666; text-align:center;"><em>Your child's hair shows a combination of patterns — this is very common and completely normal.</em></p>
+    </div>
+    <div class="section">
+      <div class="section-header"><div class="dots"><span></span><span></span><span></span></div><h2 class="section-title">What happens next:</h2></div>
+      <div class="next-box"><div class="icon">📅</div><p>Over the next few weeks I'll send you notes on caring for mixed texture hair, including how to treat different sections without overcomplicating the routine.</p></div>
+    </div>
+    <div class="actions">
+      <a href="#" class="btn btn-primary" onclick="alert('In real version: branded PDF download for Mixed Texture profile')">Download Profile PDF</a>
+      <a href="index.html" class="btn btn-secondary">Retake Quiz</a>
+    </div>
+  </div>
+</body>
+</html>
