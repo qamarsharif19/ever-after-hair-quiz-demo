@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ever After | Your Child's Hair Profile: Tightly Coiled</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Georgia', 'Times New Roman', serif; background: #f9f6f2; color: #2c2c2c; line-height: 1.65; }
+    .page { max-width: 720px; margin: 0 auto; padding: 48px 28px 80px; }
+    .brand { text-align: center; font-size: 26px; font-style: italic; color: #7a5c3e; margin-bottom: 6px; }
+    .profile-title { text-align: center; font-size: 32px; font-weight: 400; margin-bottom: 36px; color: #1a1a1a; }
+    .profile-title span { border-bottom: 2px solid #b89a7a; padding-bottom: 2px; }
+    .section { margin-bottom: 36px; }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+    .dots { display: flex; gap: 5px; }
+    .dots span { width: 9px; height: 9px; border-radius: 50%; }
+    .dots span:nth-child(1) { background: #c17f4e; }
+    .dots span:nth-child(2) { background: #5a8a6a; }
+    .dots span:nth-child(3) { background: #8a6a9a; }
+    .section-title { font-size: 20px; font-weight: 600; color: #1a1a1a; }
+    .section p { font-size: 16px; color: #333; margin-bottom: 10px; }
+    .steps { padding-left: 4px; }
+    .steps li { margin-bottom: 10px; font-size: 16px; list-style: none; position: relative; padding-left: 28px; }
+    .steps li::before { content: attr(data-num); position: absolute; left: 0; font-weight: 600; color: #7a5c3e; }
+    .texture-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 16px; }
+    .texture-item { text-align: center; }
+    .texture-item .icon { width: 70px; height: 70px; margin: 0 auto 10px; border-radius: 50%; background: #f0e6d8; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+    .texture-item.highlight .icon { background: #e5d4bc; box-shadow: 0 0 0 3px #b89a7a; }
+    .texture-item h4 { font-size: 14px; margin-bottom: 4px; color: #1a1a1a; }
+    .texture-item p { font-size: 12px; color: #666; line-height: 1.4; }
+    .next-box { background: #f5efe6; border: 1px solid #e5d9c8; border-radius: 14px; padding: 22px 24px; display: flex; gap: 16px; align-items: flex-start; margin-top: 10px; }
+    .next-box .icon { font-size: 28px; flex-shrink: 0; }
+    .next-box p { font-size: 15px; color: #333; }
+    .actions { display: flex; gap: 12px; margin-top: 40px; flex-wrap: wrap; }
+    .btn { flex: 1; min-width: 180px; padding: 15px 20px; border-radius: 10px; font-size: 15px; font-family: inherit; text-align: center; text-decoration: none; cursor: pointer; transition: all 0.2s; }
+    .btn-primary { background: #7a5c3e; color: #fff; border: none; }
+    .btn-primary:hover { background: #664c32; }
+    .btn-secondary { background: transparent; color: #7a5c3e; border: 1.5px solid #b89a7a; }
+    .btn-secondary:hover { background: #f5efe6; }
+    .back-link { display: inline-block; margin-bottom: 24px; color: #7a5c3e; text-decoration: none; font-size: 14px; }
+    .back-link:hover { text-decoration: underline; }
+    @media (max-width: 600px) { .texture-grid { grid-template-columns: repeat(2, 1fr); } .profile-title { font-size: 24px; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <a href="index.html" class="back-link">← Back to Quiz</a>
+    <div class="brand">Ever After</div>
+    <h1 class="profile-title">Your child's hair profile: <span>Tightly Coiled</span></h1>
+    <div class="section">
+      <div class="section-header"><div class="dots"><span></span><span></span><span></span></div><h2 class="section-title">What this hair tends to need</h2></div>
+      <p>Tightly coiled hair forms very dense, fine coils or a zig-zag pattern with maximum shrinkage. Moisture is essential. This hair type benefits from gentle handling, lots of slip during detangling, and protective styles between washes.</p>
+    </div>
+    <div class="section">
+      <div class="section-header"><div class="dots"><span></span><span></span><span></span></div><h2 class="section-title">Takedown day, step by step</h2></div>
+      <ol class="steps">
+        <li data-num="1.">Work in a well-lit space with plenty of time and patience.</li>
+        <li data-num="2.">Apply a generous amount of conditioner or detangler before touching the hair.</li>
+        <li data-num="3.">Loosen with fingers first, then a wide-tooth comb, starting from the ends.</li>
+        <li data-num="4.">Keep sections small and never force through a knot.</li>
+      </ol>
+    </div>
+    <div class="section">
+      <div class="section-header"><div class="dots"><span></span><span></span><span></span></div><h2 class="section-title">Hair Texture Comparison</h2></div>
+      <div class="texture-grid">
+        <div class="texture-item"><div class="icon">〰️</div><h4>WAVY</h4><p>Forms loose, S-shaped waves with gentle texture.</p></div>
+        <div class="texture-item"><div class="icon">🌀</div><h4>CURLY</h4><p>Forms defined curls or ringlets with bounce.</p></div>
+        <div class="texture-item"><div class="icon">💫</div><h4>COILY</h4><p>Forms small, springy coils with high shrinkage.</p></div>
+        <div class="texture-item highlight"><div class="icon">✨</div><h4>TIGHTLY COILED</h4><p>Forms very tight, dense coils with maximum shrinkage.</p></div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-header"><div class="dots"><span></span><span></span><span></span></div><h2 class="section-title">What happens next:</h2></div>
+      <div class="next-box"><div class="icon">📅</div><p>Over the next few weeks I'll send you a few notes on caring for tightly coiled hair, including gentle detangling methods and moisture tips.</p></div>
+    </div>
+    <div class="actions">
+      <a href="#" class="btn btn-primary" onclick="alert('In real version: branded PDF download for Tightly Coiled profile')">Download Profile PDF</a>
+      <a href="index.html" class="btn btn-secondary">Retake Quiz</a>
+    </div>
+  </div>
+</body>
+</html>
